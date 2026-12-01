@@ -1,0 +1,9 @@
+facility_code,facility_name,district,is_active,closed_date
+F-0101,Northgate Health Post,North District,true,
+F-0102,Riverside Clinic,River District,true,
+F-0103,Hillcrest Health Centre,North District,true,
+F-0104,Lakeview Health Post,Lake District,true,
+F-0105,Eastfield Clinic,East District,true,
+F-0106,Southbank Health Centre,River District,true,
+F-0107,Old Market Clinic,East District,false,2026-10-01
+F-0108,Westbrook Health Post,Lake District,true,

@@ -1,0 +1,12 @@
+# Secrets
+.env
+*.env
+!.env.example
+
+# Local data from the demo tools
+landing/
+out/
+__pycache__/
+
+# Databricks bundle local state
+.databricks/

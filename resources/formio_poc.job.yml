@@ -1,0 +1,50 @@
+# Every run: snapshot the form, pull new or changed submissions, refresh the pipeline.
+# The schedule ships paused. Unpause it in the UI, or run it by hand while filming.
+resources:
+  jobs:
+    formio_poc_ingest:
+      name: formio_poc_ingest_${var.env}
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0/15 * * * ?"
+        timezone_id: UTC
+        pause_status: PAUSED
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+      tasks:
+        - task_key: contract_check
+          environment_key: default
+          spark_python_task:
+            python_file: ../src/ingest/contract_check.py
+            parameters:
+              - --project-url
+              - ${var.formio_project_url}
+              - --form-path
+              - ${var.formio_form_path}
+              - --landing-root
+              - /Volumes/bronze_${var.env}/formio/landing
+              - --secret-scope
+              - ${var.secret_scope}
+
+        - task_key: pull_submissions
+          environment_key: default
+          spark_python_task:
+            python_file: ../src/ingest/pull_submissions.py
+            parameters:
+              - --project-url
+              - ${var.formio_project_url}
+              - --form-path
+              - ${var.formio_form_path}
+              - --landing-root
+              - /Volumes/bronze_${var.env}/formio/landing
+              - --secret-scope
+              - ${var.secret_scope}
+
+        - task_key: refresh_pipeline
+          depends_on:
+            - task_key: contract_check
+            - task_key: pull_submissions
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.formio_poc.id}

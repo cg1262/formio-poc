@@ -1,0 +1,201 @@
+{
+  "title": "Community Health Field Visit",
+  "name": "fieldVisit",
+  "path": "fieldvisit",
+  "type": "form",
+  "display": "form",
+  "tags": ["databricks-poc"],
+  "components": [
+    {
+      "type": "panel",
+      "key": "visitPanel",
+      "title": "Visit",
+      "input": false,
+      "components": [
+        {
+          "type": "datetime",
+          "key": "visitDate",
+          "label": "Visit date",
+          "input": true,
+          "enableTime": false,
+          "format": "yyyy-MM-dd",
+          "widget": { "type": "calendar", "enableTime": false, "format": "yyyy-MM-dd" },
+          "validate": { "required": true }
+        },
+        {
+          "type": "select",
+          "key": "facilityCode",
+          "label": "Facility",
+          "input": true,
+          "dataSrc": "values",
+          "data": {
+            "values": [
+              { "label": "Northgate Health Post", "value": "F-0101" },
+              { "label": "Riverside Clinic", "value": "F-0102" },
+              { "label": "Hillcrest Health Centre", "value": "F-0103" },
+              { "label": "Lakeview Health Post", "value": "F-0104" },
+              { "label": "Eastfield Clinic", "value": "F-0105" },
+              { "label": "Southbank Health Centre", "value": "F-0106" },
+              { "label": "Old Market Clinic", "value": "F-0107" },
+              { "label": "Westbrook Health Post", "value": "F-0108" }
+            ]
+          },
+          "validate": { "required": true }
+        },
+        {
+          "type": "select",
+          "key": "visitType",
+          "label": "Visit type",
+          "input": true,
+          "dataSrc": "values",
+          "data": {
+            "values": [
+              { "label": "Home visit", "value": "home_visit" },
+              { "label": "Community outreach", "value": "outreach" },
+              { "label": "Facility follow-up", "value": "facility_followup" }
+            ]
+          },
+          "validate": { "required": true }
+        },
+        {
+          "type": "textfield",
+          "key": "chwId",
+          "label": "Health worker ID",
+          "placeholder": "CHW-0000",
+          "input": true,
+          "validate": { "required": true, "pattern": "CHW-[0-9]{4}", "customMessage": "Use the format CHW-0000" }
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "key": "clientPanel",
+      "title": "Client",
+      "input": false,
+      "components": [
+        {
+          "type": "textfield",
+          "key": "clientId",
+          "label": "Client ID",
+          "placeholder": "C-000000",
+          "input": true,
+          "validate": { "required": true, "pattern": "C-[0-9]{6}", "customMessage": "Use the format C-000000" }
+        },
+        {
+          "type": "radio",
+          "key": "clientSex",
+          "label": "Sex",
+          "input": true,
+          "inline": true,
+          "values": [
+            { "label": "Female", "value": "female" },
+            { "label": "Male", "value": "male" }
+          ],
+          "validate": { "required": true }
+        },
+        {
+          "type": "number",
+          "key": "clientAgeYears",
+          "label": "Age (years)",
+          "input": true,
+          "decimalLimit": 0,
+          "validate": { "required": true, "min": 0, "max": 110 }
+        },
+        {
+          "type": "number",
+          "key": "weightKg",
+          "label": "Weight (kg)",
+          "input": true,
+          "decimalLimit": 1,
+          "validate": { "required": true, "min": 1, "max": 250 }
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "key": "servicesPanel",
+      "title": "Services",
+      "input": false,
+      "components": [
+        {
+          "type": "checkbox",
+          "key": "hivTestDone",
+          "label": "HIV test done at this visit",
+          "input": true
+        },
+        {
+          "type": "select",
+          "key": "hivTestResult",
+          "label": "HIV test result",
+          "input": true,
+          "dataSrc": "values",
+          "data": {
+            "values": [
+              { "label": "Negative", "value": "negative" },
+              { "label": "Positive", "value": "positive" },
+              { "label": "Inconclusive", "value": "inconclusive" }
+            ]
+          },
+          "conditional": { "show": true, "when": "hivTestDone", "eq": "true" },
+          "clearOnHide": true,
+          "validate": { "required": true }
+        },
+        {
+          "type": "checkbox",
+          "key": "onArt",
+          "label": "Client is on ART",
+          "input": true
+        },
+        {
+          "type": "number",
+          "key": "viralLoadCopies",
+          "label": "Latest viral load (copies/mL)",
+          "input": true,
+          "decimalLimit": 0,
+          "conditional": { "show": true, "when": "onArt", "eq": "true" },
+          "clearOnHide": true,
+          "validate": { "min": 0, "max": 10000000 }
+        }
+      ]
+    },
+    {
+      "type": "panel",
+      "key": "locationPanel",
+      "title": "Location",
+      "input": false,
+      "components": [
+        {
+          "type": "number",
+          "key": "latitude",
+          "label": "Latitude",
+          "input": true,
+          "decimalLimit": 6,
+          "validate": { "min": -90, "max": 90 }
+        },
+        {
+          "type": "number",
+          "key": "longitude",
+          "label": "Longitude",
+          "input": true,
+          "decimalLimit": 6,
+          "validate": { "min": -180, "max": 180 }
+        },
+        {
+          "type": "textarea",
+          "key": "notes",
+          "label": "Notes",
+          "input": true,
+          "validate": { "maxLength": 500 }
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "key": "submit",
+      "label": "Submit",
+      "action": "submit",
+      "input": true,
+      "disableOnInvalid": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Self-hosted Form.io for the demo: the enterprise API server (with the developer
+# portal) plus MongoDB, on your own machine.
+#
+#   cp .env.example .env      # then fill in .env; it is gitignored
+#   docker compose up -d
+#   open http://localhost:3000 and log in with ADMIN_EMAIL / ADMIN_PASS from .env
+#
+# The PDF server is left out on purpose. The demo uses plain forms and
+# submissions, which the API server handles on its own.
+
+name: formio-demo
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    # No published port: only the API server talks to MongoDB.
+
+  formio:
+    image: formio/formio-enterprise:9.12.1   # the version named in your license email
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      LICENSE_KEY: ${LICENSE_KEY:?set LICENSE_KEY in .env}
+      MONGO: mongodb://mongo:27017/formio
+      PORT: "3000"
+      PORTAL_ENABLED: "true"
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
+      ADMIN_PASS: ${ADMIN_PASS:?set ADMIN_PASS in .env}
+      DB_SECRET: ${DB_SECRET:?set DB_SECRET in .env}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+    ports:
+      # Bound to this machine only, so nobody else on your network can reach it.
+      # Form.io's docs say local deployments must stay on port 3000.
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  mongo-data:

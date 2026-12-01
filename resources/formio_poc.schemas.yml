@@ -1,0 +1,24 @@
+# Catalogs bronze_<env>, silver_<env> and gold_<env> must already exist.
+# The bundle creates the schemas and the landing volume inside them.
+resources:
+  schemas:
+    bronze_formio:
+      catalog_name: bronze_${var.env}
+      name: formio
+      comment: Raw Form.io data, landed as-is.
+    silver_domain:
+      catalog_name: silver_${var.env}
+      name: ${var.domain_schema}
+      comment: Typed and checked community health data.
+    gold_domain:
+      catalog_name: gold_${var.env}
+      name: ${var.domain_schema}
+      comment: Reporting tables for community health programs.
+
+  volumes:
+    formio_landing:
+      catalog_name: bronze_${var.env}
+      schema_name: ${resources.schemas.bronze_formio.name}
+      name: landing
+      volume_type: MANAGED
+      comment: Form.io submissions, form snapshots and reference files land here.

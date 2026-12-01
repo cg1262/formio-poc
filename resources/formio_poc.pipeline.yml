@@ -1,0 +1,18 @@
+resources:
+  pipelines:
+    formio_poc:
+      name: formio_poc_${var.env}
+      catalog: bronze_${var.env}
+      schema: ${resources.schemas.bronze_formio.name}
+      serverless: true
+      channel: current
+      continuous: false
+      root_path: ../src/pipeline
+      libraries:
+        - glob:
+            include: ../src/pipeline/transformations/**
+      configuration:
+        landing_root: /Volumes/bronze_${var.env}/formio/landing
+        silver_catalog: silver_${var.env}
+        gold_catalog: gold_${var.env}
+        domain_schema: ${var.domain_schema}

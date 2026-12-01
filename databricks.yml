@@ -1,0 +1,31 @@
+# Form.io to Databricks proof of concept.
+# Deploy with:  databricks bundle validate && databricks bundle deploy -t dev
+bundle:
+  name: formio_databricks_poc
+
+include:
+  - resources/*.yml
+
+variables:
+  env:
+    description: Environment suffix used in catalog names (bronze_<env>, silver_<env>, gold_<env>).
+    default: dev
+  domain_schema:
+    description: Business domain schema used in the silver and gold catalogs.
+    default: community_health
+  formio_project_url:
+    description: http://localhost:3000/gambilldatademodbx
+  formio_form_path:
+    description: Path of the field visit form in Form.io.
+    default: fieldvisit
+  secret_scope:
+    description: Databricks secret scope that holds the Form.io API key under the key api_key.
+    default: formio
+
+targets:
+  dev:
+    default: true
+    presets:
+      pipelines_development: true
+    workspace:
+      host: https://adb-7405614639212520.0.azuredatabricks.net/
